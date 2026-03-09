@@ -1,0 +1,4 @@
+# Localhost Configuration
+
+hosts:
+  - localhost
