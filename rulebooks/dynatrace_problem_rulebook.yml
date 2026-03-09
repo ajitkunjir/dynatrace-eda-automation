@@ -1,0 +1,31 @@
+---
+- name: Dynatrace Problem Rulebook
+  description: Automation rulebook for handling Dynatrace problem events
+  version: 1.0
+  
+  sources:
+    - name: dynatrace_problems
+      description: Dynatrace problem events from webhook
+      type: dynatrace
+      
+  rules:
+    - name: Handle Critical Dynatrace Problem
+      description: Trigger incident when critical problem detected
+      condition: event.severity == "CRITICAL"
+      actions:
+        - name: create_incident
+          action: dynatrace.create_incident
+          
+    - name: Handle Warning Dynatrace Problem
+      description: Log warning when warning-level problem detected
+      condition: event.severity == "WARNING"
+      actions:
+        - name: log_warning
+          action: core.log
+          
+    - name: Auto-Remediate Known Issues
+      description: Automatically run remediation for known problem patterns
+      condition: event.problem_id in known_issues
+      actions:
+        - name: run_remediation
+          action: dynatrace.run_remediation
